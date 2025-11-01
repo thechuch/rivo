@@ -16,7 +16,6 @@ EXPORTS = ROOT / "exports"
 LOGS = ROOT / "logs"
 CONFIG_PATH = ROOT / "config.json"
 ENV_PATH = ROOT / ".env"
-ENV_PATH = ROOT / ".env"
 
 API_BASE = "https://api.everhour.com"
 PROJECTS_EP = f"{API_BASE}/projects"
