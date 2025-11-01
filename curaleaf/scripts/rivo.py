@@ -6,10 +6,10 @@ from dotenv import load_dotenv
 import pandas as pd
 
 # --- Constants & Paths ---
-ROOT = Path("/Users/eclipse/projects/rivo/curaleaf")
-SCRIPTS = ROOT / "scripts"
-DATA = ROOT / "data"
-EXPORTS = ROOT / "exports"
+# Use relative paths from script location (works locally and in GitHub Actions)
+SCRIPT_DIR = Path(__file__).parent.resolve()
+# Go up from scripts/ to curaleaf/
+ROOT = SCRIPT_DIR.parent
 LOGS = ROOT / "logs"
 CONFIG_PATH = ROOT / "config.json"
 ENV_PATH = ROOT / ".env"
