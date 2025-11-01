@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment
+.env
+*.env
+
+# Data and exports
+curaleaf/data/
+curaleaf/exports/
+curaleaf/logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Launchd (local only)
+com.smallcircle.rivo.curaleaf.plist
+

@@ -1,0 +1,59 @@
+name: Rivo Everhour Tracking
+
+on:
+  schedule:
+    # Run daily at 5:00am PT
+    # PT is UTC-8 (PST) or UTC-7 (PDT)
+    # 5am PT = 13:00 UTC (PST) or 12:00 UTC (PDT)
+    # Using 13:00 UTC for most of the year (PST), adjusts to 12:00 UTC during PDT
+    - cron: '0 13 * * *'  # Daily at 1:00 PM UTC = 5:00 AM PST (will be 6:00 AM during PDT)
+  workflow_dispatch:  # Allows manual triggering
+
+jobs:
+  run-rivo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Create directories
+        run: |
+          mkdir -p curaleaf/data curaleaf/exports curaleaf/logs
+      
+      - name: Create config.json
+        run: |
+          echo '{"project_name":"Curaleaf Retainer","monthly_budget_hours":500}' > curaleaf/config.json
+      
+      - name: Create .env file
+        env:
+          EVERHOUR_API_KEY: ${{ secrets.EVERHOUR_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          echo "EVERHOUR_API_KEY=${EVERHOUR_API_KEY}" > curaleaf/.env
+          echo "SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}" >> curaleaf/.env
+      
+      - name: Run Rivo script
+        run: |
+          python curaleaf/scripts/rivo.py
+      
+      - name: Upload logs and exports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rivo-outputs
+          path: |
+            curaleaf/logs/rivo.log
+            curaleaf/exports/*.txt
+            curaleaf/data/*.csv
+          retention-days: 30
+
