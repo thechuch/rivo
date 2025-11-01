@@ -10,6 +10,12 @@ import pandas as pd
 SCRIPT_DIR = Path(__file__).parent.resolve()
 # Go up from scripts/ to curaleaf/
 ROOT = SCRIPT_DIR.parent
+SCRIPTS = ROOT / "scripts"
+DATA = ROOT / "data"
+EXPORTS = ROOT / "exports"
+LOGS = ROOT / "logs"
+CONFIG_PATH = ROOT / "config.json"
+ENV_PATH = ROOT / ".env"
 LOGS = ROOT / "logs"
 CONFIG_PATH = ROOT / "config.json"
 ENV_PATH = ROOT / ".env"
